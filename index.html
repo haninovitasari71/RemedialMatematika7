@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Remedial Matematika Kelas 7</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .header h1 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge-kkm {
+      display: inline-block;
+      margin-top: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-cek {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cek:hover {
+      background: var(--primary-hover);
+    }
+
+    .alert {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .alert.tuntas {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .alert.remedial {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .paket-section {
+      margin-top: 24px;
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .paket-section h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .paket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .paket-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+    }
+
+    .paket-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .paket-info h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .paket-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .btn-mulai {
+      padding: 10px 18px;
+      background: var(--success);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .btn-mulai:hover {
+      opacity: 0.9;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+      .paket-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-mulai {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Portal Remedial Matematika Kelas 7</h1>
+      <p>Silakan cek kelayakan remedial terlebih dahulu untuk membuka pilihan soal</p>
+      <span class="badge-kkm">Syarat Mengikuti Remedial: Nilai &lt; 75</span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="nama">Nama Lengkap Siswa</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="kelas">Kelas</label>
+        <select id="kelas" required>
+          <option value="">-- Pilih Kelas --</option>
+          <option value="7A">Kelas 7A</option>
+          <option value="7B">Kelas 7B</option>
+          <option value="7C">Kelas 7C</option>
+          <option value="7D">Kelas 7D</option>
+          <option value="7E">Kelas 7E</option>
+          <option value="7F">Kelas 7F</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nilai">Nilai Sebelumnya (0 - 100)</label>
+        <input type="number" id="nilai" min="0" max="100" placeholder="Contoh: 68" required />
+      </div>
+    </div>
+
+    <button class="btn-cek" onclick="cekSyaratRemedial()">Cek Kelayakan &amp; Tampilkan Soal</button>
+
+    <!-- Pesan Status -->
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Daftar Pilihan Soal Remedial (Muncul jika nilai < 75) -->
+    <div id="paketSection" class="paket-section">
+      <h2>Pilih Paket Soal Remedial yang Akan Dikerjakan:</h2>
+      <div class="paket-list">
+
+        <div class="paket-card">
+          <div class="paket-info">
+            <h3>1. Remedial Bilangan</h3>
+            <p>20 Soal Pilihan Ganda &bull; Waktu 45 Menit &bull; Maks. 3x Pelanggaran</p>
+          </div>
+          <a id="linkBilangan" href="https://haninovitasari71.github.io/remedialbilangan/" class="btn-mulai">Kerjakan &rarr;</a>
+        </div>
+
+        <div class="paket-card">
+          <div class="paket-info">
+            <h3>2. Remedial Perbandingan</h3>
+            <p>20 Soal Pilihan Ganda &bull; Waktu 45 Menit &bull; Maks. 2x Pelanggaran</p>
+          </div>
+          <a id="linkPerbandingan" href="https://haninovitasari71.github.io/remedialperbandingan/" class="btn-mulai">Kerjakan &rarr;</a>
+        </div>
+
+        <div class="paket-card">
+          <div class="paket-info">
+            <h3>3. Remedial ASAS Matematika Kelas 7</h3>
+            <p>20 Soal Pilihan Ganda (Campuran) &bull; Waktu 45 Menit &bull; Maks. 3x Pelanggaran</p>
+          </div>
+          <a id="linkAsas" href="https://haninovitasari71.github.io/remedialasasmtk7/" class="btn-mulai">Kerjakan &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Catatan: Pastikan tidak berpindah tab atau keluar dari mode layar penuh saat ujian berlangsung.
+    </div>
+  </div>
+
+  <script>
+    function cekSyaratRemedial() {
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value;
+      const nilaiInput = document.getElementById('nilai').value;
+      const nilai = parseFloat(nilaiInput);
+
+      const alertBox = document.getElementById('alertBox');
+      const paketSection = document.getElementById('paketSection');
+
+      // Reset tampilan
+      alertBox.style.display = 'none';
+      alertBox.className = 'alert';
+      paketSection.style.display = 'none';
+
+      // Validasi input kosong
+      if (!nama || !kelas || nilaiInput === '') {
+        alertBox.classList.add('error');
+        alertBox.innerHTML = '<strong>Data belum lengkap!</strong> Harap isi Nama Lengkap, Kelas, dan Nilai Anda terlebih dahulu.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      // Validasi rentang nilai
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        alertBox.classList.add('error');
+        alertBox.innerHTML = '<strong>Nilai tidak valid!</strong> Masukkan angka nilai antara 0 hingga 100.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      // Cek syarat nilai < 75
+      if (nilai >= 75) {
+        alertBox.classList.add('tuntas');
+        alertBox.innerHTML = `
+          <strong>Selamat, ${escapeHTML(nama)} (${kelas})!</strong><br>
+          Nilai Anda adalah <strong>${nilai}</strong> (sudah memenuhi syarat ketuntasan minimal &ge; 75). Anda <strong>tidak perlu</strong> mengikuti ujian remedial.
+        `;
+        alertBox.style.display = 'block';
+      } else {
+        alertBox.classList.add('remedial');
+        alertBox.innerHTML = `
+          <strong>Halo, ${escapeHTML(nama)} (${kelas}).</strong><br>
+          Nilai Anda adalah <strong>${nilai}</strong> (&lt; 75). Silakan pilih materi ujian remedial yang sesuai di bawah ini:
+        `;
+        alertBox.style.display = 'block';
+
+        // Tambahkan parameter nama, kelas, dan nilai ke URL tujuan (opsional jika ingin dipakai di halaman ujian)
+        const params = `?nama=${encodeURIComponent(nama)}&kelas=${encodeURIComponent(kelas)}&nilai=${encodeURIComponent(nilai)}`;
+        document.getElementById('linkBilangan').href = `https://haninovitasari71.github.io/remedialbilangan/${params}`;
+        document.getElementById('linkPerbandingan').href = `https://haninovitasari71.github.io/remedialperbandingan/${params}`;
+        document.getElementById('linkAsas').href = `https://haninovitasari71.github.io/remedialasasmtk7/${params}`;
+
+        paketSection.style.display = 'block';
+      }
+    }
+
+    // Mencegah injeksi HTML pada input nama
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+
+</body>
+</html>
